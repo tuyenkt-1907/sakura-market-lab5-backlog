@@ -2,6 +2,8 @@
 
 > **SỐ LIỆU GIẢ LẬP.** Dự án chưa chạy thật. Trạng thái, giờ thực tế và ngày xong dưới đây là kịch bản giả lập để luyện viết báo cáo (LAB-5). Kế hoạch (issue, SWP, giờ ước lượng, ngày dự kiến) là số thật của backlog.
 
+## 1. Iteration và khoảng thời gian (giả lập)
+
 | Mục | Nội dung |
 |---|---|
 | Iteration trên Project | **Sprint 1** — field `Iteration` của [GitHub Project #1](https://github.com/users/tuyenkt-1907/projects/1) |
@@ -11,7 +13,7 @@
 | Kế hoạch toàn dự án | 124 issue, 430 SWP, 10 sprint (Sprint 10 kết thúc 2027-04-16) |
 | Thuật ngữ | **SWP** (Standard Work Point): điểm khối lượng chuẩn của mỗi issue, 1 SWP ≈ 2,5 giờ. **EP-xx**: nhóm chức năng (epic). **PREMISE**: file tiền đề, ghi các giả định đã thống nhất. **D1…D10**: ngày làm việc thứ 1…10 của sprint |
 
-## 1. Tóm tắt
+### Tóm tắt tại D6
 
 <!-- GEN:SUMMARY -->
 Hết D6: xong **8 / 51 SWP** (kế hoạch tới D6 là 31 SWP, thiếu 23 SWP). Dự báo hết D10 còn **14 SWP** chưa xong, chuyển sang Sprint 2.
@@ -41,6 +43,8 @@ Ngoài Sprint 1: 109 issue còn lại ở trạng thái Todo, đã gán Iteratio
 
 ### Chi tiết từng issue Sprint 1
 
+Giờ ƯL = giờ ước lượng, Giờ TT = giờ thực tế (giả lập), Ngày KH = ngày dự kiến xong theo kế hoạch.
+
 <!-- GEN:ISSUES -->
 | Issue | Người | SWP | Giờ ƯL | Giờ TT | Ngày KH | Trạng thái D6 | Dự báo xong | Nguyên nhân lệch |
 |---|---|---|---|---|---|---|---|---|
@@ -55,7 +59,7 @@ Ngoài Sprint 1: 109 issue còn lại ở trạng thái Todo, đã gán Iteratio
 | [#13](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/13) PA-01-03 Spike: xác minh btree_gist, security_invoker, Realtime, statement timeout, pg_cron | DevA | 3 | 7.5 | 0.0 | D6 | Todo | D9 | DevA còn bận PA-01-02 tới D7; 7,5h cần 1,5 ngày (5,6h/ngày) nên xong D9 |
 | [#127](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/127) PA-10-03 Mã hóa và xóa dữ liệu trên tablet khi đăng xuất | DevB | 4 | 10.0 | 0.0 | D6 | Todo | D9 | Nối tiếp PA-10-02 |
 | [#14](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/14) PA-01-04 Migration 006: enum mới + giá trị returned, withdrawn | DevA | 3 | 7.5 | 0.0 | D8 | Todo | D10 | Nối tiếp PA-01-03 |
-| [#23](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/23) PA-02-01 app_require_role kiểm AAL2 cho settlement, rule_admin, sys_admin | DevB | 3 | 7.5 | 0.0 | D8 | Todo | D10 | DevB làm PA-10-03 (10h) ở D8–D9 trước; PA-02-01 xong D10 |
+| [#23](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/23) PA-02-01 app_require_role kiểm AAL2 cho settlement, rule_admin, sys_admin | DevB | 3 | 7.5 | 0.0 | D8 | Todo | D10 | DevB làm PA-10-03 (10h) ở D8–D9 trước; PA-02-01 (7,5h) chỉ còn khoảng 6,8h ở D9–D10 nên rất sát: nếu trễ thì tràn sang Sprint 2 |
 | [#137](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/137) PA-02-11b Test hàm ghi: từ chối sai vai trò và chưa AAL2, có audit | QA | 4 | 10.0 | 0.0 | D9 | Todo | Sprint 2 | Cần PA-02-01 (xong D10) → tràn sang Sprint 2; QA dùng D7–D10 viết khung test |
 | [#15](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/15) PA-01-05 Migration 007a: đổi tên rule_versions + cột mới nhóm người tham gia, lô | DevA | 5 | 12.5 | 0.0 | D10 | Todo | Sprint 2 | Dự báo tràn sang Sprint 2 do chuỗi DevA trễ 2 ngày |
 | [#24](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/24) PA-02-02 Màn SCR-002 tối thiểu: đăng ký và xác minh TOTP | DevB | 5 | 12.5 | 0.0 | D10 | Todo | Sprint 2 | Dự báo tràn sang Sprint 2 do PA-02-01 lùi |
@@ -74,7 +78,7 @@ Ngoài Sprint 1: 109 issue còn lại ở trạng thái Todo, đã gán Iteratio
 <!-- /GEN -->
 
 **Thực tế lệch kế hoạch ở đâu:**
-- **D1–D3:** đường kế hoạch giảm 13 SWP, thực tế chỉ giảm 3 SWP (#125 PA-10-01 xong D3). Thiếu 10 SWP, chia đôi: 4 issue làm rõ với khách (5 SWP) đã gửi câu hỏi ngày 12/1–12/2 nhưng chưa Done được vì chờ khách; spike CI #11 PA-01-01 (5 SWP) xong D4 thay vì D3.
+- **D1–D3:** đường kế hoạch giảm 13 SWP, thực tế chỉ giảm 3 SWP (#125 PA-10-01 xong D3). Thiếu 10 SWP, chia đôi: 4 issue làm rõ với khách (5 SWP) đã gửi câu hỏi ngày 2026-12-01 và 2026-12-02 nhưng chưa Done được vì chờ khách; spike CI #11 PA-01-01 (5 SWP) xong D4 thay vì D3.
 - **D4–D6:** kế hoạch giảm thêm 18 SWP, thực tế giảm 5 SWP. #12 PA-01-02 (CI) và #126 PA-10-02 (hàng đợi offline) đang làm, lùi về D7. #13 PA-01-03 (spike xác minh Supabase) chưa bắt đầu vì DevA còn bận CI.
 - **Dự báo D7–D10:** D7 −11 SWP (CI và hàng đợi offline xong), D9 −12 SWP (khách trả lời nên 4 issue làm rõ xong, kèm #127 PA-10-03 và #13 PA-01-03), D10 −6 SWP (#14 PA-01-04, #23 PA-02-01). Dự báo đã tính theo sức làm 5,6h/người/ngày. Hết D10 còn 14 SWP chuyển sang Sprint 2.
 - **Giờ thực tế:** 51,5h đã dùng. Hai spike vượt tổng 7h (#11 PA-01-01 +5,5h, #125 PA-10-01 +1,5h). Các việc khác đang đúng tiến độ giờ.
@@ -89,13 +93,13 @@ Ngoài Sprint 1: 109 issue còn lại ở trạng thái Todo, đã gán Iteratio
 | R4 | Ước thấp EP-05 取引 / EP-07 照合: khối lượng hai nhóm này được ước với giả định tận dụng chức năng đã có ở bản prototype. Nếu phải làm lại nhiều hơn thì tăng tới khoảng 182h (so với ước lượng ở giai đoạn đề xuất) | EP-05: #50 PA-05-01 trở đi (Sprint 2–6). EP-07: #84 PA-07-07 trở đi (Sprint 3–8) | Kết thúc dự án (Sprint 10, 2027-04-16): nếu sai thì thiếu tới ~182h ≈ 1,6 sprint của 2 Dev | Khi xong issue EP-05 đầu tiên, so giờ thực tế với giờ ước lượng. Nếu vượt quá 30% (bằng mức dự phòng 30% của ước lượng giai đoạn đề xuất) thì chấm lại SWP của EP-05/EP-07 và xếp lại sprint | PL — cuối Sprint 4 (2027-01-22), khi #50 PA-05-01 Done |
 | R5 | Ngày nghỉ chưa trừ trong kế hoạch (mọi sprint đang tính đủ 10 ngày): Tết Nguyên đán 2027 của đội phát triển rơi vào Sprint 6 (2027-02-08 → 02-19) [GIẢ ĐỊNH khoảng 5 ngày, cần xác nhận lịch nghỉ]; Tết Dương lịch 2027-01-01 rơi vào Sprint 3; nghỉ cuối năm (年末年始) phía khách cũng rơi vào Sprint 3, làm chậm trả lời câu hỏi và duyệt [GIẢ ĐỊNH lịch nghỉ của khách] | Sprint 3 (37 SWP) và Sprint 6 (42 SWP) theo kế hoạch | Sprint 6 mất khoảng một nửa sức làm, dồn khoảng 20 SWP sang Sprint 7–10 → kết thúc lùi khoảng 1 tuần | Lấy lịch nghỉ thật của đội và của khách, xếp lại lịch với sức làm Sprint 3, 6 giảm. Báo khách mốc mới trong báo cáo Sprint 2 | PL — 2026-12-11 |
 
-## 5. Kế hoạch D7–D10 (giả lập)
+### Kế hoạch D7–D10 để giảm trễ (giả lập)
 
 Theo sức làm 5,6h/người/ngày.
 
 | Ngày | DevA | DevB | QA | PL |
 |---|---|---|---|---|
-| D7 (12/08) | Xong #12 PA-01-02 (CI, còn 4,5h) | Xong #126 PA-10-02 (còn 5h) | Viết khung test quyền cho #137 PA-02-11b | Nhắc khách các câu Q-23…Q-38. Kiểm R2 |
-| D8 (12/09) | #13 PA-01-03 spike Supabase | #127 PA-10-03 | Khung test | — |
-| D9 (12/10) | Xong #13 PA-01-03 → kết luận (R3); bắt đầu #14 PA-01-04 | Xong #127 PA-10-03 | Khung test | Họp Q&A với khách; đóng các issue làm rõ đã có câu trả lời |
-| D10 (12/11) | Xong #14 PA-01-04 | #23 PA-02-01 AAL2 | Khung test | Lập kế hoạch Sprint 2: chuyển #15 PA-01-05, #24 PA-02-02, #137 PA-02-11b sang; cập nhật backlog theo kết luận spike (R3) |
+| D7 (2026-12-08) | Xong #12 PA-01-02 (CI, còn 4,5h) | Xong #126 PA-10-02 (còn 5h) | Viết khung test quyền cho #137 PA-02-11b | Nhắc khách các câu Q-23…Q-38. Kiểm R2 |
+| D8 (2026-12-09) | #13 PA-01-03 spike Supabase | #127 PA-10-03 | Khung test | — |
+| D9 (2026-12-10) | Xong #13 PA-01-03 → kết luận (R3); bắt đầu #14 PA-01-04 | Xong #127 PA-10-03 | Khung test | Họp Q&A với khách; đóng các issue làm rõ đã có câu trả lời |
+| D10 (2026-12-11) | Xong #14 PA-01-04 | #23 PA-02-01 AAL2 | Khung test | Lập kế hoạch Sprint 2: chuyển #15 PA-01-05, #24 PA-02-02, #137 PA-02-11b sang; cập nhật backlog theo kết luận spike (R3) |

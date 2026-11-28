@@ -35,7 +35,7 @@ Cách skill chấm SWP chạy trong bài (để người đọc hiểu báo cáo
 
 | Bước | Người / agent review | Review cái gì |
 |---|---|---|
-| Sau P1, P2, P4, P5 | Agent độc lập (Sonnet). Agent chỉ nhận file đầu ra và tài liệu gốc, không xem lý luận của AI chính | Tính lại số, đối chiếu mã truy vết với spec LAB-4, phụ thuộc, AC, giọng văn gửi khách, an toàn khi public |
+| Sau P1, P2, P4, P5 và review chéo cuối P7 | Agent độc lập (Sonnet). Agent chỉ nhận file đầu ra và tài liệu gốc, không xem lý luận của AI chính | Tính lại số, đối chiếu mã truy vết với spec LAB-4, phụ thuộc, AC, giọng văn gửi khách, an toàn khi public |
 | Mọi lần ghi lên GitHub | Script đọc lại (`verify-github-project-against-backlog.py`, bước đọc lại trong các script ghi) | Số item, đúng cha, đủ field, tổng SWP / giờ, Iteration, Status |
 | Mọi lần push | Cổng `check-public-repo-safety.py` (đã thử âm: cài 3 lỗi, bắt đủ 3) | Loại file, email không phải noreply, khóa bí mật, mật khẩu demo, đơn giá, đoạn ≥ 25 ký tự trùng RFP |
 | Cuối mỗi phần (P1–P6) | **PL** | Duyệt câu hỏi L5-xx, PREMISE, chia Dev, 5 issue đại diện SWP, hệ số giờ, cách tách issue lớn, capacity, nội dung báo cáo |
@@ -61,6 +61,13 @@ Cách skill chấm SWP chạy trong bài (để người đọc hiểu báo cáo
 | P5 | Gõ tay sai 8 số issue trong bảng rủi ro và 2 con số SWP | Bộ kiểm cặp #số–mã | Sửa bằng script từ `github-issue-map.json` |
 | P5 | Dự báo cuối sprint vượt sức làm thật (DevB 17,5 giờ trong 2 ngày); bản gửi khách lộ chữ "AI" và số nội bộ | Review độc lập | Tính lại dự báo: 3 issue / 14 SWP tràn sang Sprint 2; viết lại phần rủi ro |
 | P5 | Issue "làm rõ với khách" xếp theo giờ công (D1–D3), không theo hạn khách trả lời | AI phát hiện khi giả lập | Ghi thành bài học trong `progress-report.md` (lỗi cách xếp lịch) |
+| P6 | Bảng Spec → Epic in cột truy vết dạng list Python; ghi sai cách chia lô worker | AI tự đọc lại | Sửa script sinh bảng và câu mô tả |
+| P7 | README sửa ở máy (kết quả kiểm ẩn danh) nhưng chưa push | Review chéo cuối (agent độc lập) | Push trước khi nộp |
+| P7 | progress-report có 6 khối, không đúng 4 phần theo thứ tự đề | Review chéo cuối | Gộp đầu file + tóm tắt thành §1; kế hoạch D7–D10 thành mục con của §4 |
+| P7 | Trần kích thước issue tự mâu thuẫn (SWP ≤ 8 nhưng ≤ 14 giờ, trong khi 8 SWP = 20 giờ); không nhắc 8 issue 15 giờ PL đã chấp nhận | Review chéo cuối | Đổi trần thành SWP ≤ 6, ghi ngoại lệ |
+| P7 | Còn chữ "chờ L5-0x", "#số ở P3" sau khi PL đã duyệt; cột Issue / Xử lý chỉ có mã PA, thiếu #số; G-09 trỏ sai mục | Review chéo cuối | Sửa bằng `apply-p7-review-fixes.py`, #số lấy từ bản đồ issue (không gõ tay) |
+| P7 | Ngày dạng "12/08" dễ đọc nhầm; thiếu chú giải cột Giờ ƯL / TT; dự báo #23 sát sức làm không nói ra; estimate và progress-report nói khác nhau về lúc kiểm rủi ro EP-05 | Review chéo cuối | Đổi sang ngày ISO, thêm chú giải, ghi rõ độ sát, thống nhất mốc theo #50 |
+| P7 | Mô tả epic #1 trên GitHub còn câu "AI viết theo trí nhớ" | Review chéo cuối | Đổi thành "điểm LAB-4 ghi Cần kiểm tra" ở `backlog.json` và issue #1 |
 
 Có 1 lần reviewer sai: reviewer P5 cho rằng hạn khách trả lời 2026-12-10 là giả định. Ngày này có trong danh sách câu hỏi của LAB-4, nên AI chỉ ghi thêm nguồn, không đổi nội dung.
 
@@ -73,3 +80,7 @@ Có 1 lần reviewer sai: reviewer P5 cho rằng hạn khách trả lời 2026-1
 5. **Repo public có cổng chặn trước mỗi lần push.** Cổng chặn file khách, đơn giá, mật khẩu demo, email cá nhân, và đoạn văn trùng RFP (so từng đoạn 25 ký tự). Người phụ trách là field giả định, không gán tài khoản GitHub của người khác.
 6. **Giả lập ghi rõ là giả lập** ở đầu báo cáo, trên biểu đồ, trong README Project và trong bình luận khi đóng issue.
 7. **Lệch so với prompt:** prompt yêu cầu burndown dạng PNG. Máy không có thư viện vẽ và bài không tải thêm gói, nên script vẽ SVG (GitHub hiển thị trực tiếp).
+
+## Phụ lục: những gì chưa sửa sau review P7 (và vì sao)
+- Số thập phân: phần chữ dùng dấu phẩy (127,5), một vài bảng sinh bằng script dùng dấu chấm (127.5). Không sai giá trị, nên giữ để không phải sinh lại toàn bộ bảng đã duyệt.
+- Epic và issue cha không gán Iteration / người phụ trách: làm vậy có chủ ý (SWP, giờ là tổng của con), đã ghi ở `task-breakdown.md` §1.3.

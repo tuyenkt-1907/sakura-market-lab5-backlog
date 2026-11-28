@@ -29,7 +29,7 @@ Toàn bộ nội dung repo là tự viết. Repo không chứa RFP, bộ spec LA
 | GitHub Project (public) | https://github.com/users/tuyenkt-1907/projects/1 | Epic / issue / sub-issue, Status, Iteration, người phụ trách giả định, SWP, giờ ước lượng, giờ thực tế |
 | Báo cáo HTML của skill chấm SWP | https://tuyenkt-1907.github.io/sakura-market-lab5-backlog/swp-report/estimate-swp-report.html | Mở trực tiếp qua GitHub Pages. File gốc trong repo: [swp-report/estimate-swp-report.html](swp-report/estimate-swp-report.html) |
 
-<!-- INCOGNITO -->Kiểm mở không đăng nhập: chờ PL mở thử bằng cửa sổ ẩn danh.<!-- /INCOGNITO -->
+<!-- INCOGNITO -->**Đã mở thử bằng cửa sổ ẩn danh (không đăng nhập) ngày 2026-11-29:** repo, GitHub Project và báo cáo HTML đều mở được.<!-- /INCOGNITO -->
 
 ## 3. File và thư mục ở gốc repo
 

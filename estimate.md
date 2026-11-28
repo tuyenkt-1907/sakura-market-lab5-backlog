@@ -2,7 +2,8 @@
 
 ## 1. Báo cáo HTML của skill chấm SWP
 
-- Đường dẫn trong repo: [`swp-report/estimate-swp-report.html`](swp-report/estimate-swp-report.html) (tải về rồi mở bằng trình duyệt, chạy offline).
+- Đường dẫn trong repo: [`swp-report/estimate-swp-report.html`](swp-report/estimate-swp-report.html) (tải về rồi mở bằng trình duyệt, chạy offline). Mở trực tiếp: https://tuyenkt-1907.github.io/sakura-market-lab5-backlog/swp-report/estimate-swp-report.html
+- Báo cáo chụp ngày 2026-11-28, trước khi giả lập Sprint 1, nên ghi "0 closed". Hiện trên Project có 2 issue đã đóng theo kịch bản giả lập (xem `progress-report.md`); SWP không đổi.
 - Skill: `tkm:estimate-swp` (Sun Estimate v1.7.0, ma trận `swp-matrix-v2`), nguồn: GitHub Project #1, mức xử lý `medium`, không đẩy sang KPI Insight.
 - Kết quả: **124 issue lá, tổng 430 SWP**, 13 container (10 epic + 3 issue cha) lấy tổng của con. Trạng thái hiệu chỉnh: `accepted`.
 - Mọi số trong file này sinh bằng `lab5-build/render-estimate-md-tables.py` từ payload đã qua bộ kiểm của skill. Không cộng tay.
@@ -93,7 +94,7 @@ LAB-5 tổng giờ (Dev+QA+PL) = 1075.0
 |---|---|---|
 | EP-01 Nền DB + CI | +115h, LAB-1 không có dòng tương ứng | LAB-1 ước dựng mới trên AWS (sheet `03_Infrastructure`). LAB-4 đổi sang giữ stack prototype (PL-03 trong PREMISE của LAB-4, không đưa lên repo); hướng chốt ở PREMISE §3-1 (bỏ backfill) và §3-2 (migration có CI), nên phát sinh việc chuyển 001–005 sang migration có CI, 006–014, seed mới, và 2 spike xác minh (task-breakdown G-07) |
 | EP-02 Khung chung | xem bảng | Thêm màn TOTP tối thiểu (PREMISE §1-1). RLS theo vai trò là 3 issue sau khi tách. Mã lỗi jsonb + audit khi bị chặn (ADR-005) là việc LAB-1 chưa có |
-| EP-05 取引 | lệch âm lớn nhất | LAB-1 ước dựng mới hàm chốt + màn nhập (2,5 + 2 + 3 MD Implement). LAB-5 là **sửa** hàm `confirm_trade` / `app_create_trade` đã chạy ở prototype. AI chấm dựa trên sự thật nền "prototype đã có 23 hàm". **Rủi ro ước thấp**: sẽ theo dõi trong `progress-report.md` (P5) ở sprint đầu tiên có issue EP-05 |
+| EP-05 取引 | lệch âm lớn nhất | LAB-1 ước dựng mới hàm chốt + màn nhập (2,5 + 2 + 3 MD Implement). LAB-5 là **sửa** hàm `confirm_trade` / `app_create_trade` đã chạy ở prototype. AI chấm dựa trên sự thật nền "prototype đã có 23 hàm". **Rủi ro ước thấp**: theo dõi ở rủi ro R4 của `progress-report.md`: so giờ thực tế với ước lượng khi xong issue EP-05 đầu tiên ([#50](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/50) PA-05-01) |
 | EP-07 照合・締め | xem bảng | Prototype đã có chốt ngày và điều chỉnh. Phần tranh chấp (SCR-071, dòng #33 LAB-1) không vào LAB-5 vì `disputes` chưa thiết kế |
 | EP-04 ロット | xem bảng | Màn danh sách lô (SCR-031) chưa có thiết kế chi tiết nên chưa vào backlog. Phần còn lại là sửa hàm có sẵn |
 | EP-06 引渡し | xem bảng | LAB-4 thêm 荷受け 2 bước, 例外を確定, cảnh báo tư cách lúc bàn giao (PL-06, PL-11, PL-21 trong PREMISE của LAB-4, không đưa lên repo); đường offline cho 荷受け (PA-06-12) |

@@ -1,6 +1,6 @@
 # Task breakdown — Product A (LAB-5)
 
-> P1 PL duyệt 2026-11-27. P2: bảng issue §2.2 sinh từ `lab5-build/backlog.json` bằng script (không gõ tay). Số `#` của Project điền ở P3.
+> PL duyệt 2026-11-27. Bảng issue §2.2 sinh từ `lab5-build/backlog.json` bằng script (không gõ tay); số `#` là số issue trên GitHub Project.
 > Nguồn thiết kế: bộ spec LAB-4 nộp ngày 2026-11-27 (không đưa lên repo này; mã file/mục ghi để truy vết).
 > Cột "AI đề xuất" do AI soạn; "PL quyết định" do PL điền.
 
@@ -15,8 +15,8 @@
 | Sub-issue | Phần việc của 1 issue khi issue vượt trần, tách theo lớp: DB (hàm + test SQL) · API route · UI · test tích hợp | "UI SCR-090: bảng dòng 調整" |
 
 **Dừng chia khi** issue thỏa cả 3:
-1. SWP ≤ 8 (tra ma trận của `tkm:estimate-swp`, vd. Scope 3 + Complexity 3 → 6; Scope 5 + Complexity 2 → 8).
-2. Một người làm xong trong ≤ 2 ngày (≤ 14 giờ, 1 ngày = 7 giờ như LAB-1).
+1. SWP ≤ 6 (tra ma trận của `tkm:estimate-swp`, vd. Scope 3 × Complexity 3 → 6). Issue 8 SWP trở lên phải tách (8 SWP × 2,5h = 20h, vượt trần giờ).
+2. Một người làm xong trong ≤ 2 ngày (≤ 14 giờ, 1 ngày = 7 giờ như LAB-1). Ngoại lệ PL chấp nhận: 8 issue 6 SWP = 15h (xem `estimate.md` §3).
 3. Có acceptance criteria kiểm được bằng test hoặc thao tác trên màn hình.
 
 **Tách sub-issue khi** issue vượt một trong 3 điều trên, hoặc khi 2 người khác vai trò cùng làm (Dev làm hàm, QA viết test biên).
@@ -42,6 +42,7 @@ Issue cha **không chấm SWP trực tiếp** — SWP cha = tổng SWP con (quy 
 | Nhãn | Lớp: `db`, `api`, `ui`, `test`, `spike`, `ci`, `offline`, `performance` · Làm rõ: `clarify`, `blocked-by-customer` · Ràng buộc: `constraint:incentive` (bắt buộc theo đề), `constraint:rule-version`, `constraint:qualification`, `constraint:day-close`, `constraint:delivery`, `constraint:auth` |
 | Field | Status (Todo / In Progress / Blocked / Done) · Iteration · SWP · Scope · Complexity · Giờ ước lượng · Giờ thực tế · Người phụ trách giả định (PL / DevA / DevB / QA) |
 | Phụ thuộc | Dòng "Phụ thuộc: #số" trong mô tả issue |
+| Epic và issue cha | Không gán Iteration và người phụ trách: SWP, giờ là tổng của issue con; tiến độ xem theo issue lá |
 
 ## 2. Spec → issue
 
@@ -223,7 +224,7 @@ Issue lá theo người phụ trách giả định: PL 4, DevA 54, DevB 52, QA 1
 
 | Phần spec | Vì sao chưa thành issue |
 |---|---|
-| 24 mã màn (20 dòng) chỉ có ở danh sách (WF-00 §1): SCR-001/002, 003, 010–012, 024, 031, 034, 041/051, 042/043, 060, 062, 071, 110–112, 120, 121, 130, 140, 141 | LAB-4 chỉ thiết kế chi tiết 10 màn cốt lõi (PL-01). Chưa có wireframe / BM-51 thì chưa chia được task đủ nhỏ. Ngoại lệ: API hủy giao dịch (API-TRD-03, màn SCR-042) thuộc EP-05; hàm `set_user_role` (màn SCR-010..012) thuộc EP-02 vì EP-08 cần 照合部門長; SCR-002 xem L5-01. CSV kế toán (API-RPT-02) dùng ở SCR-070 nên thuộc EP-07; màn SCR-121 chưa thành issue |
+| 24 mã màn chỉ có ở danh sách (WF-00 §1): SCR-001/002, 003, 010–012, 024, 031, 034, 041/051, 042/043, 060, 062, 071, 110–112, 120, 121, 130, 140, 141 | LAB-4 chỉ thiết kế chi tiết 10 màn cốt lõi (PL-01). Chưa có wireframe / BM-51 thì chưa chia được task đủ nhỏ. Ngoại lệ: API hủy giao dịch (API-TRD-03, màn SCR-042) thuộc EP-05; hàm `set_user_role` (màn SCR-010..012) thuộc EP-02 vì EP-08 cần 照合部門長; SCR-002 xem L5-01. CSV kế toán (API-RPT-02) dùng ở SCR-070 nên thuộc EP-07; màn SCR-121 chưa thành issue |
 | 12 báo cáo TBL-REPORT-01 (RPT-02..12) | Chưa có thiết kế báo cáo; chỉ có báo cáo ngày (API-RPT-01, GIỮ) |
 | Chuyển dữ liệu (MIG-*), e-mail, thông báo | Không có detail design ở LAB-4 |
 | `disputes` / SCR-071 | DB-02 §2.3: "chưa thiết kế" |
@@ -270,15 +271,15 @@ Không gộp thành "làm chức năng tính 奨励金". Mỗi biến / quy tắ
 
 | # | Spec | Chỗ hở / mâu thuẫn | Xử lý (AI đề xuất) |
 |---|---|---|---|
-| G-01 | DB-02 §2.1 `app_require_role`, ARC INT-03 | Bắt AAL2 (MFA) cho 照合 / 規程管理 / システム管理, nhưng màn SCR-002 多要素認証 không có thiết kế chi tiết → không có màn thì 3 vai trò này không thao tác được SCR-061 (例外を確定), 070, 080, 090, 100 | Sửa thiết kế: thêm issue tối thiểu đăng ký + xác minh TOTP → PREMISE §1 dòng 1 (chờ L5-01) |
-| G-02 | INCENTIVE_CALC §3; RFP C.3 INC-EDGE-01 | Ca INC-EDGE-01: "tỷ lệ giao dịch ở đúng ngưỡng tối thiểu", kỳ vọng "áp đúng bản hiệu lực". Đọc được 2 cách: (1) có ngưỡng tỷ lệ giao dịch quyết định 奨励金 — LAB-4 không có; (2) ca biên ngày hiệu lực của 規程版 — LAB-4 đã có (`effective_from ≤ paid_date`) | Giả định → PREMISE §2 dòng 1 (chờ L5-02); issue làm rõ PA-09-14 (#số ở P3) gửi Q-38 hỏi cả 2 cách; test cách (2) làm ngay, chỉ cách (1) để Blocked |
+| G-01 | DB-02 §2.1 `app_require_role`, ARC INT-03 | Bắt AAL2 (MFA) cho 照合 / 規程管理 / システム管理, nhưng màn SCR-002 多要素認証 không có thiết kế chi tiết → không có màn thì 3 vai trò này không thao tác được SCR-061 (例外を確定), 070, 080, 090, 100 | Sửa thiết kế: thêm issue tối thiểu đăng ký + xác minh TOTP → PREMISE §1 dòng 1 (L5-01, PL duyệt 2026-11-27); [#24](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/24) PA-02-02 |
+| G-02 | INCENTIVE_CALC §3; RFP C.3 INC-EDGE-01 | Ca INC-EDGE-01: "tỷ lệ giao dịch ở đúng ngưỡng tối thiểu", kỳ vọng "áp đúng bản hiệu lực". Đọc được 2 cách: (1) có ngưỡng tỷ lệ giao dịch quyết định 奨励金 — LAB-4 không có; (2) ca biên ngày hiệu lực của 規程版 — LAB-4 đã có (`effective_from ≤ paid_date`) | Giả định → PREMISE §2 dòng 1 (L5-02, PL duyệt 2026-11-27); issue làm rõ [#123](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/123) PA-09-14 gửi Q-38 hỏi cả 2 cách; test cách (2) làm ngay, chỉ cách (1) để Blocked |
 | G-03 | DB-02 §1 #16 ↔ ADR-004 QĐ5, DAY_CLOSE 4.2 | LAB-4 tự mâu thuẫn: DB-02 ghi `device_sync_status` "chỉ làm nếu PL giữ cảnh báo", nhưng ADR-004 QĐ5 đã chốt cảnh báo ở màn chốt ngày và DAY_CLOSE 4.2 đã đưa vào precheck | Hướng chốt → PREMISE §3 dòng 3: làm, theo ADR-004 |
-| G-04 | DB-02 §6 | Hủy giao dịch có lùi trạng thái lô không: "[GIẢ ĐỊNH] không lùi; hỏi PL ở P7" — PL-11…22 không có quyết định này | Giả định → PREMISE §2 dòng 2 (chờ L5-03) |
+| G-04 | DB-02 §6 | Hủy giao dịch có lùi trạng thái lô không: "[GIẢ ĐỊNH] không lùi; hỏi PL ở P7" — PL-11…22 không có quyết định này | Giả định → PREMISE §2 dòng 2 (L5-03, PL duyệt 2026-11-27); [#57](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/57) PA-05-06 |
 | G-05 | DB-02 §4 bước 4 | Backfill "chỉ cần nếu giữ dữ liệu demo" — 2 phương án | Hướng chốt → PREMISE §3 dòng 1 |
 | G-06 | ADR-001 hệ quả, DB-02 §4 | "Thư mục migration có CI" nhưng không nói công cụ | Hướng chốt → PREMISE §3 dòng 2 |
-| G-07 | ADR-001, ADR-004, DB-01 §5, DB-02 §6 | 5 điểm AI viết theo trí nhớ: `btree_gist`, `security_invoker`, Realtime publication, statement timeout, IndexedDB trên tablet; thêm `pg_cron` cho job xóa `request_dedup` | Issue làm rõ (spike) PA-01-03, PA-10-01; xếp sớm trước các hàm phụ thuộc |
-| G-08 | REQ-LAB4-01 §8 | 15 câu Q-23…Q-37 hạn trả lời 2026-12-10, rơi vào giữa Sprint 1 | Để mở: không chặn issue Sprint 1 (Sprint 1 làm nền); câu hỏi theo dõi ở issue làm rõ PA-04-08, PA-06-10, PA-08-11, PA-09-14 (nhãn `blocked-by-customer`). Theo dõi ở progress-report |
-| G-09 | DB-02 §6 | Thời hạn lưu `audit_logs`, `business_events` và job xóa: "chưa thiết kế" | Để mở: cần thiết kế thời hạn lưu trước; không vào Sprint 1–2, ghi ở §2.1 |
-| G-10 | INCENTIVE_CALC §3 ↔ 4.3-2 | §3 nói làm tròn "một lần ở tổng mỗi người", 4.3-2 nói 1 người dùng 2 bản trong kỳ thì ra 2 dòng — một người có 2 dòng thì không thể chỉ có 1 lần làm tròn | Giả định → PREMISE §2 dòng 3: làm tròn mỗi dòng (người, bản); PA-09-18 |
+| G-07 | ADR-001, ADR-004, DB-01 §5, DB-02 §6 | 5 điểm LAB-4 ghi "Cần kiểm tra" (chưa xác minh trên Supabase): `btree_gist`, `security_invoker`, Realtime publication, statement timeout, IndexedDB trên tablet; thêm `pg_cron` cho job xóa `request_dedup` | Issue làm rõ (spike) [#13](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/13) PA-01-03, [#125](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/125) PA-10-01; xếp sớm trước các hàm phụ thuộc |
+| G-08 | REQ-LAB4-01 §8 | 15 câu Q-23…Q-37 hạn trả lời 2026-12-10, rơi vào giữa Sprint 1 | Để mở: không chặn issue Sprint 1 (Sprint 1 làm nền); câu hỏi theo dõi ở issue làm rõ [#49](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/49) PA-04-08, [#73](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/73) PA-06-10, [#104](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/104) PA-08-11, [#123](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/123) PA-09-14 (nhãn `blocked-by-customer`). Theo dõi ở progress-report |
+| G-09 | DB-02 §6 | Thời hạn lưu `audit_logs`, `business_events` và job xóa: "chưa thiết kế" | Để mở: cần thiết kế thời hạn lưu trước; không vào Sprint 1–2, ghi ở §2.3 |
+| G-10 | INCENTIVE_CALC §3 ↔ 4.3-2 | §3 nói làm tròn "một lần ở tổng mỗi người", 4.3-2 nói 1 người dùng 2 bản trong kỳ thì ra 2 dòng — một người có 2 dòng thì không thể chỉ có 1 lần làm tròn | Giả định → PREMISE §2 dòng 3: làm tròn mỗi dòng (người, bản); [#113](https://github.com/tuyenkt-1907/sakura-market-lab5-backlog/issues/113) PA-09-18 |
 
 L5-xx = câu hỏi AI gửi PL trong LAB-5; câu trả lời ghi ở cột "PL quyết định" của PREMISE.md. Q-38 = câu hỏi mới gửi khách, nối tiếp Q-23…Q-37 của LAB-4.
