@@ -84,7 +84,7 @@ _Sinh bởi `lab5-build/check-and-render-backlog.py` từ `backlog.json` — kh�
 | EP-10 | Offline tablet | 8 | 8 |
 | **Tổng** | | **127** | **124** |
 
-Issue lá theo người phụ trách giả định: PL 4, DevA 67, DevB 39, QA 14 (cân tải lại ở P5). Nhãn `constraint:incentive`: 17 mục.
+Issue lá theo người phụ trách giả định: PL 4, DevA 54, DevB 52, QA 14 (cân tải lại ở P5). Nhãn `constraint:incentive`: 17 mục.
 
 #### Danh sách issue
 
@@ -102,23 +102,23 @@ Issue lá theo người phụ trách giả định: PL 4, DevA 67, DevB 39, QA 1
 | EP-01 | PA-01-10 Viết lại seed 004 theo cột mới (bỏ 009_backfill) | Issue | DB-02 §4 bước 10, PREMISE LAB-5 §3-1 | PA-01-05, PA-01-06, PA-01-07 | DevA |
 | EP-01 | PA-01-11 Test SQL: mọi CHECK và unique mới từ chối dữ liệu vi phạm | Issue | DB-02 §4 Kiểm sau migration, DB-01 §4 | PA-01-08 | QA |
 | EP-01 | PA-01-12 Migration 014: drop cột cũ sau khi route mới chạy ổn | Issue | DB-02 §4 bước 9 | PA-05-05, PA-06-01, PA-08-01, PA-09-07, PA-06-04, PA-07-01, PA-07-03, PA-07-04, PA-05-09, PA-06-07, PA-08-08, PA-05-12, PA-06-11 | DevA |
-| EP-02 | PA-02-01 app_require_role kiểm AAL2 cho settlement, rule_admin, sys_admin | Issue | DB-02 §2.1, NFR-SEC-01, E-AUTH-03 | PA-01-02 | DevA |
-| EP-02 | PA-02-02 Màn SCR-002 tối thiểu: đăng ký và xác minh TOTP | Issue | WF-00 §1 SCR-002, ARC INT-03, PREMISE LAB-5 §1-1 (L5-01) | PA-02-01 | DevA |
-| EP-02 | PA-02-03 app_audit nhận client_op_id, request_id | Issue | DB-02 §2.1, _common §audit | PA-01-06 | DevA |
-| EP-02 | PA-02-04 app_ensure_day_open: ngày đã chốt thì ghi audit rồi trả lỗi, không raise | Issue | ADR-005, DB-02 §2.1, D2, E-DAY-01 | PA-02-03 | DevA |
-| EP-02 | PA-02-05 Lớp API chung: 1 route gọi 1 hàm, ánh xạ mã lỗi sang HTTP | Issue | ADR-001, _common §API, E-SYS-01 | PA-01-02 | DevA |
-| EP-02 | PA-02-06 Chống gửi trùng dùng chung bằng request_dedup | Issue | DB-02 §5, TRADE_CONFIRM 4.1 | PA-01-07 | DevA |
-| EP-02 | PA-02-07 Ghi business_events dùng chung + bật Realtime theo kết luận spike | Issue | DB-02 §1 #14, ARC điểm mở rộng | PA-01-07, PA-01-03 | DevA |
-| EP-02 | PA-02-08 Migration 013: RLS đọc theo vai trò thay chính sách đọc chung | Issue cha | DB-02 §3, DB-01 §5.3, DB-02 §4 bước 8 | PA-01-05, PA-01-06 | DevA |
-| EP-02 | PA-02-08a Hàm vai trò dùng trong RLS thay app_is_active_staff | Sub-issue | DB-02 §2.1, DB-01 §5.3 | PA-01-05, PA-01-06 | DevA |
-| EP-02 | PA-02-08b Migration 013a: RLS đọc theo vai trò — profiles, participants, qualifications, lots, judgements, trades | Sub-issue | DB-02 §3, DB-01 §5.3, DB-02 §4 bước 8 | PA-02-08a | DevA |
-| EP-02 | PA-02-08c Migration 013b: RLS đọc theo vai trò — bàn giao, chốt ngày, điều chỉnh, quy chế, thanh toán, 奨励金, audit, bảng mới | Sub-issue | DB-02 §3, DB-01 §5.3, DB-02 §4 bước 8 | PA-02-08a, PA-01-07 | DevA |
-| EP-02 | PA-02-09 set_user_role nhận cờ 照合部門長, trả jsonb | Issue | DB-02 §2.2, PL-22, PL-17 | PA-02-03, PA-01-05, PA-02-01 | DevA |
-| EP-02 | PA-02-10 Storage attachments: policy theo vai trò | Issue | API-FILE-01, DB-02 §3 | PA-02-08 | DevA |
+| EP-02 | PA-02-01 app_require_role kiểm AAL2 cho settlement, rule_admin, sys_admin | Issue | DB-02 §2.1, NFR-SEC-01, E-AUTH-03 | PA-01-02 | DevB |
+| EP-02 | PA-02-02 Màn SCR-002 tối thiểu: đăng ký và xác minh TOTP | Issue | WF-00 §1 SCR-002, ARC INT-03, PREMISE LAB-5 §1-1 (L5-01) | PA-02-01 | DevB |
+| EP-02 | PA-02-03 app_audit nhận client_op_id, request_id | Issue | DB-02 §2.1, _common §audit | PA-01-06 | DevB |
+| EP-02 | PA-02-04 app_ensure_day_open: ngày đã chốt thì ghi audit rồi trả lỗi, không raise | Issue | ADR-005, DB-02 §2.1, D2, E-DAY-01 | PA-02-03 | DevB |
+| EP-02 | PA-02-05 Lớp API chung: 1 route gọi 1 hàm, ánh xạ mã lỗi sang HTTP | Issue | ADR-001, _common §API, E-SYS-01 | PA-01-02 | DevB |
+| EP-02 | PA-02-06 Chống gửi trùng dùng chung bằng request_dedup | Issue | DB-02 §5, TRADE_CONFIRM 4.1 | PA-01-07 | DevB |
+| EP-02 | PA-02-07 Ghi business_events dùng chung + bật Realtime theo kết luận spike | Issue | DB-02 §1 #14, ARC điểm mở rộng | PA-01-07, PA-01-03 | DevB |
+| EP-02 | PA-02-08 Migration 013: RLS đọc theo vai trò thay chính sách đọc chung | Issue cha | DB-02 §3, DB-01 §5.3, DB-02 §4 bước 8 | PA-01-05, PA-01-06 | DevB |
+| EP-02 | PA-02-08a Hàm vai trò dùng trong RLS thay app_is_active_staff | Sub-issue | DB-02 §2.1, DB-01 §5.3 | PA-01-05, PA-01-06 | DevB |
+| EP-02 | PA-02-08b Migration 013a: RLS đọc theo vai trò — profiles, participants, qualifications, lots, judgements, trades | Sub-issue | DB-02 §3, DB-01 §5.3, DB-02 §4 bước 8 | PA-02-08a | DevB |
+| EP-02 | PA-02-08c Migration 013b: RLS đọc theo vai trò — bàn giao, chốt ngày, điều chỉnh, quy chế, thanh toán, 奨励金, audit, bảng mới | Sub-issue | DB-02 §3, DB-01 §5.3, DB-02 §4 bước 8 | PA-02-08a, PA-01-07 | DevB |
+| EP-02 | PA-02-09 set_user_role nhận cờ 照合部門長, trả jsonb | Issue | DB-02 §2.2, PL-22, PL-17 | PA-02-03, PA-01-05, PA-02-01 | DevB |
+| EP-02 | PA-02-10 Storage attachments: policy theo vai trò | Issue | API-FILE-01, DB-02 §3 | PA-02-08 | DevB |
 | EP-02 | PA-02-11 Test quyền: RLS từng vai trò + hàm ghi từ chối sai vai trò, chưa AAL2 | Issue cha | DB-01 §5.3, ADR-006, E-AUTH-02, E-AUTH-03 | PA-02-01, PA-02-08 | QA |
 | EP-02 | PA-02-11a Test RLS: ma trận vai trò × bảng cho quyền đọc | Sub-issue | DB-01 §5.3, ADR-006 | PA-02-08b, PA-02-08c | QA |
 | EP-02 | PA-02-11b Test hàm ghi: từ chối sai vai trò và chưa AAL2, có audit | Sub-issue | ADR-005, ADR-006, E-AUTH-02, E-AUTH-03 | PA-02-01 | QA |
-| EP-02 | PA-02-12 Job xóa request_dedup quá 30 ngày | Issue | DB-02 §1 #15 [GIẢ ĐỊNH 30 ngày] | PA-02-06, PA-01-03 | DevA |
+| EP-02 | PA-02-12 Job xóa request_dedup quá 30 ngày | Issue | DB-02 §1 #15 [GIẢ ĐỊNH 30 ngày] | PA-02-06, PA-01-03 | DevB |
 | EP-03 | PA-03-01 create_participant trả jsonb, lỗi E-PTY-01/04 | Issue | SCR-020, DB-02 §2.2, E-PTY-01, E-PTY-04 | PA-02-04, PA-01-05 | DevB |
 | EP-03 | PA-03-02 add_qualification: đúng căn cứ 許可/承認, chống trùng khoảng hiệu lực, 参加上限 | Issue | SCR-020, DB-02 §2.2, ADR-006, E-QUAL-05, E-QUAL-06, Q-26 | PA-03-01, PA-01-03, PA-01-05 | DevB |
 | EP-03 | PA-03-03 change_qualification_status: chuyển trạng thái theo loại người tham gia | Issue | SCR-020 §6, API-PTY-03, FIG-004, FIG-010, E-QUAL-08, E-PTY-02, E-PTY-03 | PA-03-01, PA-01-05 | DevB |
