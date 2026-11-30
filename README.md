@@ -3,7 +3,7 @@
 | Mục | Nội dung |
 |---|---|
 | Tên dự án | Hệ thống quản lý giao dịch chợ bán buôn thủy sản (Product A, khách giả lập 株式会社桜水産市場) |
-| Mã học viên | <!-- MA-HOC-VIEN -->(chờ điền)<!-- /MA-HOC-VIEN --> |
+| Mã học viên | <!-- MA-HOC-VIEN -->tuyenkt-1907 (tài khoản GitHub)<!-- /MA-HOC-VIEN --> |
 | Đề | **Đề A** — khóa AIDD for PL, LAB-5 |
 
 Toàn bộ nội dung repo là tự viết. Repo không chứa RFP, bộ spec LAB-4, file ước lượng LAB-1, đơn giá hay dữ liệu thật. Mã truy vết (SCR-xxx, API-xxx, ADR-xxx, Q-xx…) trỏ về bộ thiết kế LAB-4 không đưa lên đây.
